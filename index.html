@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bíblia Cronológica</title>
+  <meta name="description" content="Leitura da Bíblia em ordem cronológica, marcando capítulo por capítulo.">
+  <meta name="theme-color" content="#7a4b23">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="topo-linha">
+      <h1>Bíblia Cronológica</h1>
+      <select id="perfil" aria-label="Leitor"></select>
+    </div>
+    <div class="progresso">
+      <div class="barra"><div id="barra-total"></div></div>
+      <div class="progresso-texto"><span id="txt-total"></span><span id="txt-meta"></span></div>
+    </div>
+    <nav class="abas" role="tablist">
+      <button class="aba ativa" data-aba="plano" role="tab">Plano</button>
+      <button class="aba" data-aba="livros" role="tab">Por livro</button>
+      <button class="aba" data-aba="ajustes" role="tab">Ajustes</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="aba-plano">
+      <button id="continuar" class="continuar"></button>
+      <div id="eras"></div>
+    </section>
+
+    <section id="aba-livros" hidden>
+      <p class="dica">Toque em um livro para ver e marcar seus capítulos. As marcações são as mesmas do plano.</p>
+      <div id="livros"></div>
+    </section>
+
+    <section id="aba-ajustes" hidden>
+      <div class="cartao">
+        <h2>Leitores</h2>
+        <p class="dica">Cada leitor tem seu próprio progresso. Para lerem juntos, usem um único leitor.</p>
+        <div class="linha-botoes">
+          <button id="novo-perfil">Novo leitor</button>
+          <button id="renomear-perfil">Renomear</button>
+          <button id="excluir-perfil" class="perigo">Excluir leitor</button>
+        </div>
+      </div>
+
+      <div class="cartao">
+        <h2>Meta de leitura</h2>
+        <label>Data de início <input type="date" id="inicio"></label>
+        <label>Terminar em
+          <select id="duracao">
+            <option value="0">Sem meta</option>
+            <option value="90">90 dias</option>
+            <option value="180">6 meses</option>
+            <option value="365">1 ano</option>
+            <option value="730">2 anos</option>
+          </select>
+        </label>
+        <p class="dica" id="info-meta"></p>
+      </div>
+
+      <div class="cartao">
+        <h2>Versão para leitura</h2>
+        <p class="dica">O botão "Ler" abre o capítulo no site bible.com nesta versão.</p>
+        <select id="versao">
+          <option value="129|NVI">NVI – Nova Versão Internacional</option>
+          <option value="1840|NAA">NAA – Nova Almeida Atualizada</option>
+          <option value="1608|ARA">ARA – Almeida Revista e Atualizada</option>
+          <option value="212|ARC">ARC – Almeida Revista e Corrigida</option>
+        </select>
+      </div>
+
+      <div class="cartao">
+        <h2>Backup</h2>
+        <p class="dica">O progresso fica salvo neste aparelho. Exporte para guardar ou passar para outro aparelho.</p>
+        <div class="linha-botoes">
+          <button id="exportar">Exportar</button>
+          <button id="importar">Importar</button>
+          <input type="file" id="arquivo" accept="application/json,.json" hidden>
+        </div>
+      </div>
+
+      <div class="cartao">
+        <h2>Recomeçar</h2>
+        <button id="zerar" class="perigo">Apagar todas as marcações deste leitor</button>
+      </div>
+
+      <div class="cartao sobre">
+        <h2>Sobre a ordem</h2>
+        <p>Os livros são lidos na ordem em que os fatos aconteceram:</p>
+        <ul>
+          <li><b>Jó</b> é lido depois de Gênesis 11, por pertencer à época dos patriarcas.</li>
+          <li>Os <b>salmos</b> são lidos junto do episódio em que foram compostos, segundo os títulos (ex.: Salmo 51 após o pecado com Bate-Seba; Salmo 3 na fuga de Absalão; Salmo 90, de Moisés, no deserto).</li>
+          <li><b>Samuel, Reis e Crônicas</b> são intercalados, relato por relato.</li>
+          <li>Os <b>profetas</b> são lidos no reinado em que profetizaram; <b>Jeremias</b> e <b>Daniel</b> são reordenados pelas datas citadas no próprio texto.</li>
+          <li><b>Provérbios</b> é dividido entre Salomão (1–24) e Ezequias (25–31, Pv 25.1); <b>Ester</b> entre Esdras 6 e 7.</li>
+          <li>Os <b>evangelhos</b> são harmonizados capítulo a capítulo, e as <b>cartas</b> lidas no ponto de Atos em que foram escritas.</li>
+        </ul>
+        <p>Algumas datas (Jó, Obadias, Joel) são debatidas; seguimos a posição mais comum nos planos cronológicos.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="aviso" class="aviso" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

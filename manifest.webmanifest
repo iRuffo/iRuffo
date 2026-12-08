@@ -1,0 +1,14 @@
+{
+  "name": "Bíblia Cronológica",
+  "short_name": "Bíblia Crono",
+  "description": "Leitura da Bíblia em ordem cronológica, marcando capítulo por capítulo.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f1e7",
+  "theme_color": "#7a4b23",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
