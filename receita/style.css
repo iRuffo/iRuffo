@@ -75,3 +75,10 @@ svg text{fill:var(--tx2);font:600 13px "Segoe UI",sans-serif}.eixo{stroke:var(--
 .cartao .gf .tr{display:none}
 #env{position:fixed;z-index:9;right:16px;bottom:16px;max-width:420px;background:var(--sup);border:1px solid var(--ln);border-radius:var(--r);padding:16px;display:grid;gap:12px;box-shadow:0 8px 30px #0004}
 @media(max-width:900px){#env{left:12px;right:12px;max-width:none;bottom:calc(82px + env(safe-area-inset-bottom))}}
+
+.sg{cursor:pointer;text-decoration:underline dotted;text-decoration-color:var(--pri);text-decoration-thickness:2px;text-underline-offset:3px}.sg:focus-visible{outline:2px solid var(--pri);outline-offset:2px;border-radius:3px}
+.sgd{width:min(460px,calc(100vw - 24px));max-height:min(80vh,640px);overflow:auto;margin:auto;padding:22px;border:1px solid var(--ln);border-radius:var(--r);background:var(--sup);color:var(--tx)}.sgd[open]{display:grid;gap:14px}.sgd::backdrop{background:#0008}
+.sgd h2{color:var(--pri);font-size:1.6rem}.sgn{font-weight:650;font-size:1.1rem;line-height:1.35}
+.sgd label{display:grid;gap:6px}.sgd input{width:100%;min-height:44px;font-size:16px;padding:8px 12px;border:1px solid var(--ln);border-radius:10px;background:var(--bg);color:var(--tx)}
+.sgl{display:grid}.sgl button{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;min-height:44px;align-items:center;text-align:left;padding:8px 0;border:0;border-bottom:1px solid var(--ln);background:none}.sgl b{color:var(--pri)}
+@media(max-width:640px){.sgd{margin:auto auto 12px}}
