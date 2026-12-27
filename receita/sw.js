@@ -1,5 +1,5 @@
 // Guarda o app inteiro no aparelho. Mude a versão ao publicar alterações.
-const PRE = "receita-", CACHE = PRE + "bdf46c9d00";
+const PRE = "receita-", CACHE = PRE + "84ecd92a19";
 const ARQUIVOS = [
   "./",
   "app.js",

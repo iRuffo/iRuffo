@@ -213,11 +213,13 @@ PDF|Portable Document Format|Formato de arquivo que aparece igual em qualquer ap
     for (const [n, emB] of nos) {
       const f = document.createDocumentFragment(); let i = 0;
       for (const m of n.data.matchAll(RE())) {
-        f.append(n.data.slice(i, m.index)); const s = el('span', 'sg', m[1]); s.dataset.s = m[1];
+        f.append(n.data.slice(i, m.index)); const s = el('abbr', 'sg', m[1]); s.dataset.s = m[1];
         if (!emB) { s.tabIndex = 0; s.setAttribute('role', 'button'); s.setAttribute('aria-haspopup', 'dialog'); }
         f.append(s); i = m.index + m[1].length;
       }
-      f.append(n.data.slice(i)); n.replaceWith(f);
+      f.append(n.data.slice(i));
+      // Em caixas flexíveis, cada pedaço viraria uma coluna: mantém o texto junto.
+      if (/flex|grid/.test(getComputedStyle(n.parentElement).display)) { const j = document.createElement('bdi'); j.append(f); n.replaceWith(j); } else n.replaceWith(f);
     }
   };
   let obs; const passa = () => { obs.disconnect(); marca(app); obs.observe(app, { childList: true, subtree: true, characterData: true }); };
