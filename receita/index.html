@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rumo à Receita · Analista 2027</title>
+<meta name="claude:search" content="App de estudos em português para o concurso de Analista-Tributário da Receita Federal de 2027. Traz plano de 12 semanas, guia por tema com esquemas, flashcards com repetição espaçada, banco de questões, treino com questões da FGV e gráfico de desempenho. Também serve como curso, simulado e caderno de erros.">
+<meta name="theme-color" content="#0b3d30">
+<meta name="apple-mobile-web-app-title" content="Receita">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav id="nav" aria-label="Menu principal"></nav>
+<main id="app" tabindex="-1"></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="icons.js"></script>
+<script src="data/base.js"></script>
+<script src="data/tributario.js"></script>
+<script src="data/legtrib.js"></script>
+<script src="data/contab.js"></script>
+<script src="data/aduana.js"></script>
+<script src="data/basicas1.js"></script>
+<script src="data/basicas2.js"></script>
+<script src="data/complemento.js"></script>
+<script src="data/estilo.js"></script>
+<script src="data/fgv.js"></script>
+<script src="data/fgvdicas.js"></script>
+<script src="data/enderecos.js"></script>
+<script src="visuals.js"></script>
+<script src="app.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  const novo = !navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('sw.js');
+  navigator.serviceWorker.ready.then(() => {
+    if (!novo) return;
+    const t = document.getElementById('toast');
+    t.textContent = 'Pronto para usar sem internet.'; t.className = 'on';
+    setTimeout(() => t.className = '', 5000);
+  });
+}
+navigator.storage?.persist?.();
+</script>
+</body>
+</html>
